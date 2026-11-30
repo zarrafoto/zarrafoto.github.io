@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zarraf Otomotiv · AutoNetwork İzmir · Gaziemir Oto Servis</title>
+<meta name="description" content="Zarraf Otomotiv, Gaziemir/İzmir. AutoNetwork Car Service İzmir bayisi: her marka araca mekanik, kaporta, boya, boyasız göçük, sigorta ve filo hizmetleri.">
+<link rel="icon" href="assets/zarraf-ikon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#121214;--bg2:#1A1A1D;--card:#202024;--line:#2C2C31;--gold:#D4AF37;--gold2:#E9CB6E;--text:#F1F1F3;--muted:#A3A3AB;--wa:#1FA855}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+h1,h2,h3,h4,.disp{font-family:Rajdhani,sans-serif;font-weight:700;line-height:1.05;letter-spacing:.2px}
+
+/* eyebrow */
+.eb{display:inline-block;font-family:Rajdhani;font-weight:700;font-size:14px;letter-spacing:7px;text-transform:uppercase;padding:8px 0;position:relative;color:#fff}
+.eb:before,.eb:after{content:"";position:absolute;height:2px;background:var(--gold)}
+.eb:before{left:0;bottom:0;width:45%}
+.eb:after{right:0;top:0;width:45%}
+.center{text-align:center}
+
+/* buttons */
+.btn{white-space:nowrap;display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;padding:14px 26px;border-radius:4px;transition:.25s;border:0;cursor:pointer;font-family:Inter}
+.btn svg{width:18px;height:18px}
+.btn-gold{background:var(--gold);color:#121214}
+.btn-gold:hover{background:var(--gold2)}
+.btn-line{border:1.5px solid rgba(255,255,255,.35);color:#fff}
+.btn-line:hover{border-color:var(--gold);color:var(--gold2)}
+.btn-wa{background:var(--wa);color:#fff}
+
+/* topbar */
+.top{background:#0C0C0E;color:var(--muted);font-size:13.5px}
+.top .wrap{display:flex;justify-content:space-between;gap:20px;height:42px;align-items:center}
+.top span{display:flex;gap:8px;align-items:center}
+.top svg{width:15px;height:15px;color:var(--gold)}
+.top .r{display:flex;gap:28px}
+@media(max-width:820px){.top .hide{display:none}}
+@media(max-width:600px){.top .wrap>span:first-child{display:none}.top .wrap{justify-content:center}}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(18,18,20,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.05);transition:.3s}
+.nav{display:flex;align-items:center;justify-content:space-between;height:86px;gap:24px}
+.nav .logo img{height:46px;width:auto}
+.menu{display:flex;gap:26px;font-weight:500;font-size:15px;white-space:nowrap}
+.menu a{display:flex;align-items:center;gap:6px;padding:8px 0;position:relative}
+.menu a:after{content:"";position:absolute;left:0;bottom:2px;height:2px;width:0;background:var(--gold);transition:.3s}
+.menu a:hover:after,.menu a.on:after{width:100%}
+.menu a i{font-style:normal;font-size:10px;opacity:.6}
+.nav .act{display:flex;gap:14px;align-items:center}
+.burger{display:none;background:none;border:0;color:#fff;cursor:pointer}
+.burger svg{width:30px;height:30px}
+@media(max-width:1200px){.menu,.nav .act .btn{display:none}.burger{display:block}.nav{height:72px}.nav .logo img{height:38px}}
+.mnav{position:fixed;inset:0;background:#0C0C0E;z-index:80;padding:24px;transform:translateX(100%);transition:.35s}
+.mnav.open{transform:none}
+.mnav a{display:block;font-family:Rajdhani;font-size:26px;font-weight:700;padding:14px 0;border-bottom:1px solid var(--line)}
+.mnav .x{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+
+/* hero slider */
+.hero{position:relative;height:calc(100vh - 128px);min-height:620px;overflow:hidden;background:#000}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
+.slide.on{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 7s ease-out}
+.slide.on img{transform:scale(1)}
+.slide:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,12,14,.95) 0%,rgba(12,12,14,.35) 45%,rgba(12,12,14,.25) 100%),linear-gradient(90deg,rgba(12,12,14,.6),transparent 60%)}
+.hero .cap{position:absolute;left:0;right:0;bottom:90px;z-index:3}
+.hero .cap .wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:end}
+.hero h1{font-size:clamp(46px,7vw,104px);text-transform:uppercase;line-height:.92;margin-top:22px}
+.hero h1 b{color:var(--gold)}
+.hero p{color:#C9C9D0;font-size:17px;max-width:420px}
+.hero .cta{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.hero .arr{position:absolute;top:50%;z-index:4;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;color:#fff;background:rgba(0,0,0,.25);cursor:pointer;transition:.25s}
+.hero .arr:hover{background:var(--gold);color:#111;border-color:var(--gold)}
+.hero .arr.l{left:24px}.hero .arr.r{right:24px}
+.dots{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:4}
+.dots button{width:30px;height:3px;border:0;background:rgba(255,255,255,.3);cursor:pointer;transition:.3s}
+.dots button.on{background:var(--gold);width:54px}
+.anim{opacity:0;transform:translateY(30px);transition:opacity .9s .3s,transform .9s .3s}
+.slide.on~.cap .anim,.cap.show .anim{opacity:1;transform:none}
+.hcv{position:absolute;inset:0;width:100%;height:100%;display:block;transition:opacity .6s}
+.slide.s1 img,.slide.s1.on img{transform:none}
+#hero.intro .cap .anim{opacity:0;transform:translateY(30px)}
+#hero.intro .dots{opacity:0}
+#hero.intro .s1 img{visibility:hidden}.dots{transition:opacity .6s}
+@media(max-width:860px){.hero .cap .wrap{grid-template-columns:1fr}.hero .arr{display:none}}
+
+section{padding:110px 0}
+.alt{background:var(--bg2)}
+
+/* about */
+.about{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:center}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.pics img{width:100%;height:470px;object-fit:cover;border-radius:10px}
+.pics img:last-child{margin-top:70px}
+.about h2{font-size:clamp(36px,4vw,54px);margin:22px 0 20px}
+.about p{color:var(--muted);font-size:16.5px;margin-bottom:28px}
+.ticks{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;margin-bottom:32px}
+.ticks li{display:flex;gap:10px;align-items:center;font-weight:500}
+.ticks li:before{content:"";width:18px;height:18px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23121214' stroke-width='3.5'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center/11px no-repeat;flex:none}
+@media(max-width:900px){.about{grid-template-columns:1fr}.pics img{height:320px}}
+
+/* stats + car */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.stat svg{width:42px;height:42px;color:var(--gold);margin:0 auto 14px}
+.stat b{display:block;font-family:Rajdhani;font-size:clamp(42px,5vw,64px);font-weight:700;line-height:1}
+.stat span{color:var(--muted);font-size:16px}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr;gap:40px 20px}}
+.showcase{position:relative;margin-top:60px;height:clamp(300px,46vw,620px);overflow:hidden}
+.showcase img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%}
+.showcase:before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,var(--bg) 0%,transparent 18%,transparent 80%,var(--bg) 100%)}
+
+/* services */
+.sv-head{max-width:760px;margin:0 auto 54px}
+.sv-head h2{font-size:clamp(38px,4.6vw,60px);margin:20px 0 14px}
+.sv-head p{color:var(--muted);font-size:17px}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.sc{position:relative;height:520px;border-radius:10px;overflow:hidden;display:block}
+.sc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s}
+.sc:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,12,14,.92) 0%,rgba(12,12,14,.1) 55%,rgba(12,12,14,.35) 100%);transition:.4s}
+.sc .n{position:absolute;top:26px;left:30px;z-index:2;font-family:Rajdhani;font-size:44px;font-weight:700;color:#fff}
+.sc .t{position:absolute;left:30px;right:30px;bottom:30px;z-index:2;text-align:center;transition:.4s}
+.sc h3{font-size:28px}
+.sc .d{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:36px;background:rgba(18,18,20,.82);backdrop-filter:blur(4px);opacity:0;transition:.4s}
+.sc .d h3{margin-bottom:12px;color:var(--gold2)}
+.sc .d p{color:#D4D4DA;font-size:15.5px;margin-bottom:22px}
+.sc:hover img{transform:scale(1.08)}
+.sc:hover .d{opacity:1}
+@media(max-width:1000px){.svc{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.svc{grid-template-columns:1fr}.sc{height:420px}}
+
+/* sigorta şeridi */
+.ins{padding:54px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;background:#0F0F11}
+.ins .lbl{font-family:Rajdhani;font-size:13px;letter-spacing:6px;color:var(--muted);text-align:center;margin-bottom:26px}
+.marq{display:flex;gap:70px;white-space:nowrap;animation:marq 38s linear infinite;width:max-content}
+.marq span{font-family:Rajdhani;font-size:34px;font-weight:700;color:#5E5E66;letter-spacing:1px;transition:.3s}
+.marq span:hover{color:var(--gold)}
+@keyframes marq{to{transform:translateX(-50%)}}
+#referanslar .refs.b2 .ref{flex-basis:calc((100% - 16px)/2);max-width:460px;height:170px}
+#referanslar .refs.b2 .ref .rl{max-height:82px;max-width:88%}
+.sp{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.spc{display:grid;grid-template-columns:210px 1fr;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden;transition:.3s}
+.spc:hover{border-color:var(--gold);transform:translateY(-4px)}
+.spc .lw{background:#F4F3EF;display:grid;place-items:center;padding:22px}
+.spc .lw img{max-width:160px;max-height:64px}
+.spc .tx{padding:26px 28px}
+.spc .rt{font-family:Rajdhani;font-weight:700;font-size:23px;color:#fff;line-height:1.2}
+.spc .rt small{display:block;font-family:Inter;font-weight:500;font-size:11px;letter-spacing:1.5px;color:var(--gold);margin-top:4px}
+.spc p{font-size:14.5px;color:#A9A9B2;margin-top:12px;line-height:1.65}
+@media(max-width:900px){.sp{grid-template-columns:1fr}}
+@media(max-width:560px){.spc{grid-template-columns:1fr}.spc .lw{padding:18px}#referanslar .refs.b2 .ref{height:130px}#referanslar .refs.b2 .ref .rl{max-height:56px}}
+
+
+.ref.hasl{background:#F4F3EF;border-color:#F4F3EF;color:#3A3A40}
+.ref.hasl:hover{border-color:var(--gold);color:#111}
+.ref .rl{max-width:78%;max-height:44px;object-fit:contain;display:block;margin:0 auto}
+.refs.p .ref.hasl{grid-template-rows:auto auto;align-content:center;gap:8px;font-size:15px}
+.refs.p .ref.hasl .rt{font-size:13px;color:#55555c}.refs.p .ref.hasl small{color:#9A7B1E}
+.ref.lg .rt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.marq .mc{display:inline-flex;align-items:center;justify-content:center;height:64px;min-width:170px;padding:0 26px;background:#F4F3EF;border-radius:8px}
+.marq .mc img{max-height:34px;max-width:150px;display:block}.marq .mc img[alt=Sompo],.marq .mc img[alt=AXA]{max-height:46px}.ref .rl[alt=Sompo]{max-height:56px}.ref .rl[alt=Maki],.ref .rl[alt=YKT],.ref .rl[alt=TİA]{max-height:64px}.marq .mc img[alt^='Türkiye Katılım'],.marq .mc img[alt^='Emaa']{max-height:46px}.refs.p .ref .rl,.refs.p .ref .rl[alt=TİA]{max-height:46px}.refs.p .ref .rl[alt=Sompo]{max-height:52px}#referanslar .note{margin-top:28px}
+.marq .mc.tx{background:transparent;border:1px solid var(--line);font-family:Rajdhani;font-size:24px;font-weight:700;color:#8A8A93}
+.marq{align-items:center;gap:22px}
+
+
+/* önce sonra */
+.ba{display:grid;grid-template-columns:1fr 1.15fr;gap:64px;align-items:center}
+.ba h2{font-size:clamp(36px,4vw,54px);margin:22px 0 18px}
+.ba p{color:var(--muted);font-size:16.5px;margin-bottom:26px}
+.cmp{position:relative;height:500px;border-radius:12px;overflow:hidden;cursor:ew-resize;user-select:none;touch-action:pan-y}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+.cmp .af{clip-path:inset(0 0 0 50%)}
+.cmp .ln{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff}
+.cmp .kn{position:absolute;top:50%;left:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.35);display:grid;place-items:center;font-size:18px}
+.cmp .tg{position:absolute;top:18px;font-size:12px;font-weight:700;letter-spacing:2px;padding:6px 12px;border-radius:3px}
+.cmp .tg.l{left:18px;background:rgba(0,0,0,.6)}.cmp .tg.r{right:18px;background:var(--gold);color:#111}
+.note{font-size:12.5px;color:#6F6F78;margin-top:12px}
+@media(max-width:900px){.ba{grid-template-columns:1fr}.cmp{height:360px}}
+
+
+.refs{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}.refs .ref{flex:0 1 calc((100% - 80px)/6)}.refs.p .ref{flex-basis:calc((100% - 48px)/4)}
+.ref{height:110px;border:1px solid var(--line);border-radius:8px;background:var(--card);display:grid;place-items:center;text-align:center;padding:10px;font-family:Rajdhani;font-weight:700;font-size:22px;color:#8A8A93;transition:.3s}
+.ref:hover{border-color:var(--gold);color:#fff;transform:translateY(-4px)}
+.ref small{display:block;font-family:Inter;font-weight:500;font-size:11px;letter-spacing:1.5px;color:var(--gold);margin-top:2px}
+.rgl{font-family:Rajdhani;font-size:14px;letter-spacing:5px;color:var(--muted);margin:40px 0 18px;text-transform:uppercase}
+@media(max-width:1000px){.refs .ref,.refs.p .ref{flex-basis:calc((100% - 32px)/3)}}
+@media(max-width:560px){.refs .ref,.refs.p .ref{flex-basis:calc((100% - 16px)/2)}}
+/* yorumlar */
+.gs{display:flex;align-items:center;justify-content:center;gap:24px;margin:24px 0 44px;flex-wrap:wrap}
+.gs b{font-family:Rajdhani;font-size:78px;line-height:1}
+.stars{color:#F5B92E;font-size:22px;letter-spacing:3px}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.rv{background:var(--card);border-radius:10px;padding:34px;border:1px solid var(--line)}
+.rv .who{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.rv .av{display:flex;gap:14px;align-items:center}
+.rv .av i{width:46px;height:46px;border-radius:50%;background:#2E2E34;display:block}
+.rv .sk{height:10px;border-radius:5px;background:#2E2E34;margin:12px 0}
+.rv small{color:#6F6F78}
+@media(max-width:900px){.revs{grid-template-columns:1fr}}
+
+/* cta band */
+.band{background:var(--gold);color:#121214;padding:58px 0}
+.band .wrap{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.band h2{font-size:clamp(30px,3.6vw,46px)}
+.band .btn{background:#121214;color:#fff}
+.band .btn:hover{background:#000}
+
+/* neden */
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.wc{background:var(--card);border-radius:10px;padding:40px 34px;border:1px solid var(--line);transition:.35s}
+.wc:hover{border-color:var(--gold);transform:translateY(-6px)}
+.wc svg{width:40px;height:40px;color:var(--gold);margin-bottom:22px}
+.wc h3{font-size:24px;margin-bottom:12px}
+.wc p{color:var(--muted);font-size:15.5px}
+@media(max-width:1000px){.why{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.why{grid-template-columns:1fr}}
+.inside{height:clamp(300px,42vw,580px);background:url(assets/kaporta.jpg) center/cover fixed;position:relative}
+.inside:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,rgba(18,18,20,.15) 30%,rgba(18,18,20,.15) 70%,var(--bg) 100%)}
+@media(max-width:900px){.inside{background-attachment:scroll}}
+
+/* sss */
+.faq{display:grid;grid-template-columns:.9fr 1.3fr;gap:64px}
+.faq h2{font-size:clamp(38px,4.4vw,58px);margin-top:22px}
+.qa{border-bottom:1px solid var(--line)}
+.qa button{width:100%;background:none;border:0;color:#fff;text-align:left;font:600 18.5px Inter;padding:24px 40px 24px 0;cursor:pointer;position:relative}
+.qa button:after{content:"";position:absolute;right:6px;top:30px;width:10px;height:10px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg);transition:.3s}
+.qa.open button:after{transform:rotate(-135deg);top:34px}
+.qa .a{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.qa .a p{color:var(--muted);font-size:16px;padding-bottom:24px}
+@media(max-width:900px){.faq{grid-template-columns:1fr}}
+
+/* insta */
+.ig{display:grid;grid-template-columns:repeat(6,1fr)}
+.ig a{position:relative;aspect-ratio:1;overflow:hidden}
+.ig img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.ig a:after{content:"";position:absolute;inset:0;background:rgba(18,18,20,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8'%3E%3Crect x='3' y='3' width='18' height='18' rx='5'/%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Ccircle cx='17.5' cy='6.5' r='1' fill='white'/%3E%3C/svg%3E") center/34px no-repeat;opacity:0;transition:.4s}
+.ig a:hover:after{opacity:1}.ig a:hover img{transform:scale(1.1)}
+@media(max-width:760px){.ig{grid-template-columns:repeat(3,1fr)}}
+
+/* footer */
+footer{background:var(--bg2);padding:90px 0 0;color:var(--muted)}
+.fg{display:grid;grid-template-columns:1.5fr 1fr 1.2fr 1.3fr;gap:44px;padding-bottom:70px}
+footer h4{color:#fff;font-size:24px;margin-bottom:22px}
+footer a{display:block;padding:5px 0;transition:.2s}
+footer a:hover{color:var(--gold2)}
+.soc{display:flex;gap:10px;margin-top:24px}
+.soc a{width:44px;height:44px;border-radius:6px;background:#2A2A2F;display:grid;place-items:center;color:#fff}
+.soc a:hover{background:var(--gold);color:#111}
+.soc svg{width:18px;height:18px}
+.ci{display:flex;gap:12px;margin-bottom:18px}
+.ci svg{width:20px;height:20px;color:var(--gold);flex:none;margin-top:3px}
+.ci b{display:block;color:#fff}
+.fb{border-top:1px solid var(--line);padding:26px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:14px}
+@media(max-width:900px){.fg{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.fg{grid-template-columns:1fr}}
+
+.fab{position:fixed;left:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+.fab svg{width:30px;height:30px;fill:#fff}
+.totop{position:fixed;right:22px;bottom:22px;z-index:60;width:52px;height:52px;border-radius:50%;background:var(--gold);color:#111;display:grid;place-items:center;opacity:0;pointer-events:none;transition:.3s;border:0;cursor:pointer}
+.totop.on{opacity:1;pointer-events:auto}
+.demo{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:55;background:rgba(0,0,0,.75);color:#C9C9D0;font-size:12px;padding:7px 14px;border-radius:20px;pointer-events:none}
+
+.rv-up{opacity:0;transform:translateY(50px);transition:opacity .9s ease,transform .9s ease}
+.rv-up.in{opacity:1;transform:none}
+.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
+</style>
+
+<style id="temalar">
+/* ===== ORTAK AÇIK TEMA (A ve B) ===== */
+body.tA,body.tB{--bg:#F7F6F2;--bg2:#EEECE6;--card:#FFFFFF;--line:#E2DFD6;--text:#1A2233;--muted:#5C6473;--gold:#C9A137;--gold2:#B48B22;--navy:#0F2744;--navy2:#0B1D33}
+body.tA .eb,body.tB .eb{color:var(--text)}
+body.tA .hero .eb,body.tB .hero .eb{color:#fff}
+body.tA .spc .rt,body.tB .spc .rt{color:var(--text)}
+body.tA .spc p,body.tB .spc p{color:var(--muted)}
+body.tA .spc,body.tB .spc{box-shadow:0 10px 30px rgba(15,39,68,.06)}
+body.tA .spc .lw,body.tB .spc .lw{background:#F7F6F2;border-right:1px solid var(--line)}
+body.tA .qa button,body.tB .qa button{color:var(--text)}
+body.tA .ref.hasl,body.tB .ref.hasl{background:#fff;border-color:var(--line);box-shadow:0 6px 18px rgba(15,39,68,.05)}
+body.tA .ref:hover,body.tB .ref:hover{color:var(--text)}
+body.tA .refs.p .ref.hasl small,body.tB .refs.p .ref.hasl small{color:#9A7B1E}
+body.tA .ins,body.tB .ins{background:#fff}
+body.tA .marq .mc,body.tB .marq .mc{background:#fff;border:1px solid var(--line)}
+body.tA .marq .mc.tx,body.tB .marq .mc.tx{color:var(--muted)}
+body.tA .rv .av i,body.tA .rv .sk,body.tB .rv .av i,body.tB .rv .sk{background:#E9E6DE}
+body.tA .wc,body.tB .wc,body.tA .rv,body.tB .rv{box-shadow:0 10px 30px rgba(15,39,68,.06)}
+body.tA .showcase:before,body.tB .showcase:before{background:linear-gradient(180deg,var(--bg) 0%,transparent 14%,transparent 86%,var(--bg) 100%)}
+body.tA .inside:before,body.tB .inside:before{background:linear-gradient(180deg,var(--bg) 0%,rgba(247,246,242,0) 22%,rgba(247,246,242,0) 78%,var(--bg) 100%)}
+body.tA .ticks li,body.tB .ticks li{color:var(--text)}
+body.tA .ticks li:before,body.tB .ticks li:before{background-color:var(--gold)}
+body.tA .btn-gold,body.tB .btn-gold{background:var(--gold);color:#fff}
+body.tA .btn-gold:hover,body.tB .btn-gold:hover{background:var(--gold2)}
+body.tA .band,body.tB .band{background:var(--gold);color:#fff}
+body.tA .band .btn,body.tB .band .btn{background:var(--navy);color:#fff}
+body.tA .ig a:after,body.tB .ig a:after{background-color:rgba(15,39,68,.55)}
+body.tA .demo,body.tB .demo{background:rgba(15,39,68,.85);color:#fff}
+body.tA .note,body.tB .note{color:#8A8F99}
+body.tA .cmp .tg.r,body.tB .cmp .tg.r{color:#fff}
+body.tA .ed-fab,body.tB .ed-fab{background:var(--navy);color:#fff}
+
+body.tA .hero,body.tB .hero,body.tA .sc,body.tB .sc,body.tA .cmp,body.tB .cmp{color:#fff}
+body.tA .sc .d p,body.tB .sc .d p{color:#E4E6EA}
+/* ===== A: AÇIK + LACİVERT BANTLAR ===== */
+body.tA .top{background:var(--navy2);color:#B9C3D3}
+body.tA header{background:rgba(15,39,68,.96);border-bottom-color:rgba(255,255,255,.06);color:#fff}
+body.tA .mnav{background:var(--navy);color:#fff}
+body.tA .ins{background:var(--navy)}
+body.tA .ins .lbl{color:#B9C3D3}
+body.tA .marq .mc{border-color:transparent}
+body.tA .marq .mc.tx{background:transparent;border-color:rgba(255,255,255,.2);color:#B9C3D3}
+body.tA footer{background:var(--navy);color:#B9C3D3}
+body.tA footer h4,body.tA .ci b{color:#fff}
+body.tA .fb{border-top-color:rgba(255,255,255,.1)}
+body.tA .soc a{background:rgba(255,255,255,.08)}
+body.tA section.alt{background:#EEF1F5}
+
+/* ===== B: TAMAMEN AÇIK ===== */
+body.tB .top{background:#EEECE6;color:var(--muted)}
+body.tB header{background:rgba(255,255,255,.96);border-bottom-color:var(--line);color:var(--text);box-shadow:0 4px 20px rgba(15,39,68,.05)}
+body.tB .burger{color:var(--text)}
+body.tB .mnav{background:#fff;color:var(--text)}
+body.tB footer{background:#EEECE6;color:var(--muted)}
+body.tB footer h4,body.tB .ci b{color:var(--text)}
+body.tB .soc a{background:#fff;color:var(--text);border:1px solid var(--line)}
+
+/* tema seçici (sadece demo) */
+.tsw{position:fixed;bottom:58px;left:50%;transform:translateX(-50%);z-index:150;display:flex;gap:4px;background:rgba(15,39,68,.92);padding:5px;border-radius:30px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.tsw button{border:0;background:none;color:#C9D2E0;font:600 13px Inter;padding:9px 14px;border-radius:24px;cursor:pointer;white-space:nowrap}
+.tsw button.on{background:var(--gold,#C9A137);color:#fff}
+body.editing .tsw{display:none}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3Z"/></svg>TSE 12047 belgeli · Ücretsiz ön değerlendirme · Randevusuz kabul</span>
+  <div class="r">
+    <span class="hide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Hafta içi 08:30–18:00 · Cmt 09:00–12:30</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>0543 446 69 09</span>
+  </div>
+</div></div>
+
+<header id="hdr"><div class="wrap nav">
+  <a class="logo" href="#"><img src="assets/zarraf-logo-yatay.svg" alt="Zarraf Otomotiv"></a>
+  <nav class="menu">
+    <a href="#" class="on">Ana Sayfa</a>
+    <a href="#hizmetler">Hizmetler <i>▾</i></a>
+    <a href="#sigorta">Sigorta ve Hasar</a>
+    <a href="#">Kurumsal / Filo</a>
+    <a href="#hakkimizda">Hakkımızda</a>
+    <a href="#iletisim">İletişim</a>
+  </nav>
+  <div class="act">
+    <a class="btn btn-gold" href="https://wa.me/905434466909" target="_blank" rel="noopener">WhatsApp'tan Yazın</a>
+    <button class="burger" id="burger" aria-label="Menü"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h18M3 12h18M9 17h12"/></svg></button>
+  </div>
+</div></header>
+
+<div class="mnav" id="mnav">
+  <div class="x"><img src="assets/zarraf-logo-yatay.svg" alt="" style="height:36px"><button class="burger" style="display:block" id="mclose" aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <a href="#">Ana Sayfa</a><a href="#hizmetler">Hizmetler</a><a href="#sigorta">Sigorta ve Hasar</a><a href="#">Kurumsal / Filo</a><a href="#hakkimizda">Hakkımızda</a><a href="#iletisim">İletişim</a>
+  <div style="margin-top:26px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-wa" style="font-family:Inter;font-size:15px;border:0" href="https://wa.me/905434466909">WhatsApp</a><a class="btn btn-line" style="font-family:Inter;font-size:15px" href="tel:+905434466909">0543 446 69 09</a></div>
+</div>
+
+<!-- HERO -->
+<section class="hero intro" style="padding:0" id="hero">
+  <div class="slide on s1"><img src="assets/hero-gold.jpg" alt="Gold boyalı, pırıl pırıl parlayan sedan"><canvas id="heroCv" class="hcv" aria-hidden="true"></canvas></div>
+  <div class="slide"><img src="assets/atolye.jpg" alt="Zarraf Otomotiv atölyesi"></div>
+  <div class="slide"><img src="assets/kaporta.jpg" alt="Parlatılmış kaporta yakın plan"></div>
+  <div class="cap show"><div class="wrap">
+    <div class="anim">
+      <span class="eb">Oto servis · Gaziemir</span>
+      <h1>Otomotive<br><b>altın</b> dokunuş</h1>
+    </div>
+    <div class="anim">
+      <p>Mekanikten kaportaya, boyadan pasta cilaya; her marka aracınız için TSE 12047 belgeli servis ve garantili işçilik.</p>
+      <div class="cta"><a class="btn btn-gold" href="#hizmetler">Hizmetlerimiz</a><a class="btn btn-line" href="tel:+905434466909">Hemen Arayın</a></div>
+    </div>
+  </div></div>
+  <button class="arr l" id="prev" aria-label="Önceki"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button class="arr r" id="next" aria-label="Sonraki"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
+  <div class="dots" id="dots"></div>
+</section>
+
+<!-- HAKKIMIZDA -->
+<section id="hakkimizda"><div class="wrap about">
+  <div class="pics">
+    <img class="rv-up" src="assets/gocuk.jpg" alt="Boyasız göçük düzelten usta">
+    <img class="rv-up d2" src="assets/cila.jpg" alt="Pasta cila uygulaması">
+  </div>
+  <div class="rv-up">
+    <span class="eb">Hakkımızda</span>
+    <h2>Bir sarraf titizliğiyle, her marka araca.</h2>
+    <p>Zarraf Otomotiv, 15 yılı aşkın sektör deneyimini yetkili servis standartlarındaki ekipmanla buluşturan bir servis merkezidir. Mekanikten kaportaya, sigorta süreçlerinden detaylı bakıma kadar aracınızın tüm ihtiyaçlarını tek çatı altında, şeffaf ve garantili bir hizmet anlayışıyla karşılıyoruz.</p>
+    <ul class="ticks"><li>TSE 12047 belgeli</li><li>OEM onaylı parça</li><li>Garantili işçilik</li><li>Ücretsiz ön değerlendirme</li></ul>
+    <a class="btn btn-gold" href="#">Hikayemizi Okuyun</a>
+  </div>
+</div></section>
+
+<!-- RAKAMLAR + ARAÇ -->
+<section style="padding-top:20px;padding-bottom:0"><div class="wrap stats">
+  <div class="stat rv-up"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 21V9l9-6 9 6v12h-6v-7H9v7H3z"/></svg><b data-n="4500">0</b><span>m² servis alanı</span></div>
+  <div class="stat rv-up d1"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="8" cy="8" r="3.5"/><circle cx="16.5" cy="8.5" r="3"/><path d="M1.5 20c.6-3.8 3.3-6 6.5-6s5.9 2.2 6.5 6zM14 20c-.2-1.6-.8-3-1.7-4.2 1.2-.9 2.6-1.3 4.2-1.3 3 0 5.3 2 5.8 5.5z"/></svg><b data-n="35">0</b><span>uzman personel</span></div>
+  <div class="stat rv-up d2"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg><b data-n="90" data-p="%">0</b><span>onarım oranı</span></div>
+  <div class="stat rv-up d3"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg><b data-n="4.8" data-d="1">0</b><span>Google puanı · 137 yorum</span></div>
+</div>
+<div class="showcase"><img id="par" src="assets/hero.jpg" alt=""></div>
+</section>
+
+<!-- HİZMETLER -->
+<section id="hizmetler"><div class="wrap">
+  <div class="sv-head center rv-up"><span class="eb">Zarraf Otomotiv'e hoş geldiniz</span><h2>Aracınızın her ihtiyacı tek adreste</h2></div>
+  <div class="svc">
+    <a href="#" class="sc rv-up"><img src="assets/mekanik.jpg" alt=""><span class="n">01</span><div class="t"><h3>Mekanik Bakım ve Onarım</h3></div><div class="d"><h3>Mekanik Bakım ve Onarım</h3><p>Periyodik bakımdan motor ve şanzımana, Hella Gutmann ile arıza tespitine kadar. Garantiniz bozulmaz.</p><span class="btn btn-gold">Detaylı Bilgi</span></div></a>
+    <a href="#" class="sc rv-up d1"><img src="assets/kaporta.jpg" alt=""><span class="n">02</span><div class="t"><h3>Kaporta ve Boya</h3></div><div class="d"><h3>Kaporta ve Boya</h3><p>Fırınlı boya kabini ve bilgisayarlı renk eşleştirme. Boyada 3 yıl garanti.</p><span class="btn btn-gold">Detaylı Bilgi</span></div></a>
+    <a href="#" class="sc rv-up d2"><img src="assets/gocuk.jpg" alt=""><span class="n">03</span><div class="t"><h3>Boyasız Göçük Düzeltme</h3></div><div class="d"><h3>Boyasız Göçük Düzeltme</h3><p>Kapı vurması, dolu hasarı ve büyük göçükler; orijinal boyanız yerinde kalır.</p><span class="btn btn-gold">Detaylı Bilgi</span></div></a>
+    <a href="#" class="sc rv-up"><img src="assets/far.jpg" alt=""><span class="n">04</span><div class="t"><h3>Far ve Plastik Onarımı</h3></div><div class="d"><h3>Far ve Plastik Onarımı</h3><p>Sararmış ve kırık farlar, çatlak tamponlar değişmeden onarılır. TİA İzmir şubesi.</p><span class="btn btn-gold">Detaylı Bilgi</span></div></a>
+    <a href="#" class="sc rv-up d1"><img src="assets/jant.jpg" alt=""><span class="n">05</span><div class="t"><h3>CNC Jant ve Lastik</h3></div><div class="d"><h3>CNC Jant ve Lastik</h3><p>Atölyemizdeki CNC tezgahında elmas kesim, jant boyama, balans ve rot.</p><span class="btn btn-gold">Detaylı Bilgi</span></div></a>
+    <a href="#" class="sc rv-up d2"><img src="assets/ic-temizlik.jpg" alt=""><span class="n">06</span><div class="t"><h3>Pasta Cila ve Detaylı Bakım</h3></div><div class="d"><h3>Pasta Cila ve Detaylı Bakım</h3><p>Pasta cila, seramik kaplama, PPF ve detaylı iç temizlik.</p><span class="btn btn-gold">Detaylı Bilgi</span></div></a>
+  </div>
+</div></section>
+
+<!-- SİGORTA ŞERİDİ -->
+<div class="ins" id="sigorta"><div class="lbl">15 SİGORTA ŞİRKETİYLE ANLAŞMALI</div>
+  <div class="marq" id="marq"></div>
+</div>
+
+<!-- ÖNCE SONRA -->
+<section><div class="wrap ba">
+  <div class="rv-up">
+    <span class="eb">Gerçek sonuçlar</span>
+    <h2>Önce ve sonra: farkı kendiniz görün</h2>
+    <p>Hasarlı parçaların %90'ını değiştirmeden onarıyoruz. Değişim bizim için son çare; orijinal parçanız yerinde kalır, aracınızın değeri korunur.</p>
+    <a class="btn btn-gold" href="#">Galeriyi İnceleyin</a>
+  </div>
+  <div class="rv-up d1">
+    <div class="cmp" id="cmp">
+      <img class="bf" src="assets/far-once.jpg" alt="Önce: kırık far">
+      <img class="af" id="af" src="assets/far-sonra.jpg" alt="Sonra: onarılmış far">
+      <span class="tg l">ÖNCE</span><span class="tg r">SONRA</span>
+      <div class="ln" id="ln"></div><div class="kn" id="kn">⇆</div>
+    </div>
+    <div class="note">Temsili görsel. Gerçek önce/sonra fotoğraflarıyla değiştirilecek.</div>
+  </div>
+</div></section>
+
+<!-- REFERANSLAR -->
+<section id="referanslar"><div class="wrap">
+  <div class="sv-head center rv-up"><span class="eb">Referanslarımız</span><h2>Bize güvenen kurumlar</h2></div>
+  <div class="rgl rv-up">Bayiliklerimiz</div>
+  <div class="refs p b2"><div class="ref rv-up hasl"><img class="rl" src="assets/logo/autonetwork.png" alt="AutoNetwork" loading="lazy"><div class="rt">AutoNetwork<small>İZMİR BAYİSİ</small></div></div><div class="ref rv-up hasl"><img class="rl" src="assets/logo/tia.svg" alt="TİA" loading="lazy"><div class="rt">TİA<small>İZMİR BAYİSİ</small></div></div></div>
+  <div class="rgl rv-up">Özel hizmetlerimiz</div>
+  <div class="sp">
+    <div class="spc rv-up"><div class="lw"><img src="assets/logo/sompo.svg" alt="Sompo Sigorta" loading="lazy"></div><div class="tx"><div class="rt">Sompo Sigorta (EHOM)<small>EKSPRES HASAR ONARIM MERKEZİ</small></div><p>Sompo Sigorta'nın İzmir'deki Ekspres Hasar Onarım Merkezi'yiz. Kaskonuzdaki mini onarım hakkını bizde kullanabilirsiniz; mini onarımlar hasarsızlık indiriminizi bozmaz. Dosyadan teslimata süreci biz takip ederiz.</p></div></div>
+    <div class="spc rv-up d1"><div class="lw"><img src="assets/logo/hdi.svg" alt="HDI Sigorta" loading="lazy"></div><div class="tx"><div class="rt">HDI (HDS)<small>HIZLI DESTEK SERVİSİ</small></div><p>HDI Sigorta'nın İzmir'deki Hızlı Destek Servisi'yiz. Mini onarım hakkınızı burada kullanır, hasarsızlık indiriminizi koruyarak aracınızı hızla onartırsınız. Eksper ve dosya işlemleri tek noktadan yürür.</p></div></div>
+  </div>
+  <div class="rgl rv-up">Anlaşmalı kiralama ve filo şirketleri</div>
+  <div class="refs"><div class="ref rv-up lg hasl"><img class="rl" src="assets/logo/ayvens.svg" alt="Ayvens" loading="lazy"><div class="rt">Ayvens</div></div><div class="ref rv-up lg hasl"><img class="rl" src="assets/logo/garenta.svg" alt="Garenta" loading="lazy"><div class="rt">Garenta</div></div><div class="ref rv-up lg hasl"><img class="rl" src="assets/logo/enterprise.svg" alt="Enterprise" loading="lazy"><div class="rt">Enterprise</div></div><div class="ref rv-up lg hasl"><img class="rl" src="assets/logo/rentgo.svg" alt="Rent Go" loading="lazy"><div class="rt">Rent Go</div></div><div class="ref rv-up lg hasl"><img class="rl" src="assets/logo/lider.png" alt="Lider" loading="lazy"><div class="rt">Lider</div></div><div class="ref rv-up lg hasl"><img class="rl" src="assets/logo/garanti.png" alt="Garanti" loading="lazy"><div class="rt">Garanti</div></div><div class="ref rv-up lg hasl"><img class="rl" src="assets/logo/hedef.png" alt="Hedef" loading="lazy"><div class="rt">Hedef</div></div><div class="ref rv-up lg hasl"><img class="rl" src="assets/logo/contact.png" alt="Contact" loading="lazy"><div class="rt">Contact</div></div><div class="ref rv-up lg hasl"><img class="rl" src="assets/logo/maki.png" alt="Maki" loading="lazy"><div class="rt">Maki</div></div><div class="ref rv-up lg hasl"><img class="rl" src="assets/logo/ykt.png" alt="YKT" loading="lazy"><div class="rt">YKT</div></div><div class="ref rv-up lg hasl"><img class="rl" src="assets/logo/mobilup.png" alt="Mobil Up" loading="lazy"><div class="rt">Mobil Up</div></div></div>
+  
+</div></section>
+
+<!-- YORUMLAR -->
+<section class="alt"><div class="wrap">
+  <div class="center rv-up"><span class="eb">Müşteri yorumları</span></div>
+  <div class="gs rv-up"><b>4,8</b><div><div class="stars">★★★★★</div><div style="color:var(--muted)">Google'da 137 yorum</div></div></div>
+  <div class="revs">
+    <div class="rv rv-up"><div class="who"><div class="av"><i></i><div><div class="sk" style="width:110px;margin:4px 0"></div><small>Google yorumu</small></div></div><span class="stars" style="font-size:16px">★★★★★</span></div><div class="sk" style="width:96%"></div><div class="sk" style="width:88%"></div><div class="sk" style="width:62%"></div></div>
+    <div class="rv rv-up d1"><div class="who"><div class="av"><i></i><div><div class="sk" style="width:110px;margin:4px 0"></div><small>Google yorumu</small></div></div><span class="stars" style="font-size:16px">★★★★★</span></div><div class="sk" style="width:92%"></div><div class="sk" style="width:84%"></div><div class="sk" style="width:70%"></div></div>
+    <div class="rv rv-up d2"><div class="who"><div class="av"><i></i><div><div class="sk" style="width:110px;margin:4px 0"></div><small>Google yorumu</small></div></div><span class="stars" style="font-size:16px">★★★★★</span></div><div class="sk" style="width:95%"></div><div class="sk" style="width:80%"></div><div class="sk" style="width:58%"></div></div>
+  </div>
+  <p class="note center" style="margin-top:22px">Gerçek Google yorumlarından seçilerek eklenecek.</p>
+</div></section>
+
+<div class="band"><div class="wrap">
+  <h2>Kaza mı yaptınız? Dosyadan teslimata her şey bizde.</h2>
+  <a class="btn" href="https://wa.me/905434466909" target="_blank" rel="noopener">WhatsApp'tan Yazın</a>
+</div></div>
+
+<!-- NEDEN -->
+<section><div class="wrap">
+  <div class="sv-head center rv-up"><span class="eb">Neden Zarraf?</span><h2>Yetkili servis kalitesi, uzman ilgisi</h2></div>
+  <div class="why">
+    <div class="wc rv-up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg><h3>Önce onarım</h3><p>Hasarlı parçaların %90'ı değişmeden onarılır. Değişim son çaremiz.</p></div>
+    <div class="wc rv-up d1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3Z"/><path d="m9 12 2 2 4-4"/></svg><h3>Garantiniz bozulmaz</h3><p>TSE 12047 belgeli servis ve OEM onaylı parçayla faturalı işlem.</p></div>
+    <div class="wc rv-up d2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><h3>Sigorta süreci bizde</h3><p>Sompo ve HDI özel servisi. Dosya, eksper ve teslim takibi bizde.</p></div>
+    <div class="wc rv-up d3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg><h3>Size özel danışman</h3><p>Sigorta, filo, mekanik ve bireysel müşteriler için ayrı uzmanlar.</p></div>
+  </div>
+</div></section>
+
+<div class="inside" role="img" aria-label="Lüks bir aracın iç mekanı"></div>
+
+<!-- SSS -->
+<section id="sss"><div class="wrap faq">
+  <div class="rv-up"><span class="eb">Merak edilenler</span><h2>Sık sorulan sorular</h2></div>
+  <div class="rv-up d1" id="faq">
+    <div class="qa open"><button>Aracım garantili. Bakımımı burada yaptırırsam garantim bozulur mu?</button><div class="a"><p>Hayır. TSE 12047 belgeli servisimizde OEM onaylı parçalarla yapılan ve faturalandırılan bakım ve onarımlar aracınızın üretici garantisini bozmaz.</p></div></div>
+    <div class="qa"><button>Kaskomun mini onarım hakkını sizde kullanabilir miyim?</button><div class="a"><p>Poliçenizde mini onarım teminatı varsa evet. Sompo Ekspres Hasar Onarım Merkezi ve HDI Hızlı Destek Servisi olarak bu sigortalılarda hasarsızlık indirimi bozulmaz.</p></div></div>
+    <div class="qa"><button>Randevu almam gerekiyor mu?</button><div class="a"><p>Hayır, randevusuz gelebilirsiniz. Önceden haber vermek isterseniz WhatsApp'tan yazmanız yeterli.</p></div></div>
+    <div class="qa"><button>Ön değerlendirme ücretli mi?</button><div class="a"><p>Hayır, tamamen ücretsiz. Hasarın fotoğrafını WhatsApp'tan gönderin, süre ve fiyat bilgisi verelim.</p></div></div>
+    <div class="qa"><button>İşler ne kadar sürüyor?</button><div class="a"><p>Periyodik bakım ortalama 1,5 saat, tampon onarım ve boya ile pasta cila ortalama 1 gün, seramik kaplama ortalama 2 gün sürer.</p></div></div>
+  </div>
+</div></section>
+
+<!-- INSTAGRAM -->
+<section style="padding-bottom:0" class="alt"><div class="center rv-up" style="margin-bottom:40px"><span class="eb">Instagram</span><h2 style="font-size:clamp(36px,4vw,54px);margin-top:16px">@autonetwork.izmir</h2></div>
+  <div class="ig">
+    <a href="https://www.instagram.com/autonetwork.izmir" target="_blank" rel="noopener"><img src="assets/cila.jpg" alt=""></a>
+    <a href="https://www.instagram.com/autonetwork.izmir" target="_blank" rel="noopener"><img src="assets/jant.jpg" alt=""></a>
+    <a href="https://www.instagram.com/autonetwork.izmir" target="_blank" rel="noopener"><img src="assets/atolye.jpg" alt=""></a>
+    <a href="https://www.instagram.com/autonetwork.izmir" target="_blank" rel="noopener"><img src="assets/far.jpg" alt=""></a>
+    <a href="https://www.instagram.com/autonetwork.izmir" target="_blank" rel="noopener"><img src="assets/ic-temizlik.jpg" alt=""></a>
+    <a href="https://www.instagram.com/autonetwork.izmir" target="_blank" rel="noopener"><img src="assets/mekanik.jpg" alt=""></a>
+  </div>
+</section>
+
+<footer id="iletisim"><div class="wrap">
+  <div class="fg">
+    <div><img src="assets/zarraf-logo-yatay.svg" alt="Zarraf Otomotiv" style="height:46px;margin-bottom:22px"><p>Otomotive altın dokunuş. Gaziemir'de TSE 12047 belgeli, her marka araca garantili hizmet. AutoNetwork İzmir bayisi, TİA İzmir şubesi.</p>
+      <div class="soc">
+        <a href="https://www.instagram.com/autonetwork.izmir" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+        <a href="https://wa.me/905434466909" aria-label="WhatsApp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg></a>
+      </div>
+    </div>
+    <div><h4>Kurumsal</h4><a href="#">Ana Sayfa</a><a href="#hakkimizda">Hakkımızda</a><a href="#sigorta">Sigorta ve Hasar</a><a href="#">Kurumsal / Filo</a><a href="#referanslar">Referanslarımız</a><a href="#iletisim">İletişim</a></div>
+    <div><h4>Hizmetler</h4><a href="#">Mekanik Bakım ve Onarım</a><a href="#">Kaporta ve Boya</a><a href="#">Boyasız Göçük</a><a href="#">Far ve Plastik Onarımı</a><a href="#">CNC Jant ve Lastik</a><a href="#">Pasta Cila ve Detaylı Bakım</a></div>
+    <div><h4>İletişim</h4>
+      <div class="ci"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg><div><b>Adres</b>Dokuz Eylül Mah. 694. Sk. No:4, Gaziemir / İzmir</div></div>
+      <div class="ci"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><div><b>Telefon / WhatsApp</b>0543 446 69 09<br><span style="font-size:13.5px">Onarım Bilgi Hattı: 0534 781 24 00</span></div></div>
+      <div class="ci"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 5h20v14H2zm2 2v.5l8 5 8-5V7z"/></svg><div><b>E-posta</b>info@zarrafotomotiv.com</div></div>
+    </div>
+  </div>
+  <div class="fb"><span>© 2026 Zarraf Otomotiv</span><span>KVKK · Çerez Politikası</span></div>
+</div></footer>
+
+<a class="fab" href="https://wa.me/905434466909" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.5 14.2c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg></a>
+<button class="totop" id="totop" aria-label="Yukarı"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 15 6-6 6 6"/></svg></button>
+
+<script>
+// slider
+const slides=[...document.querySelectorAll('.slide')],dots=document.getElementById('dots');let cur=0,tm;
+slides.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Slayt '+(i+1));b.onclick=()=>go(i);dots.appendChild(b)});
+function go(i){slides[cur].classList.remove('on');dots.children[cur].classList.remove('on');cur=(i+slides.length)%slides.length;slides[cur].classList.add('on');dots.children[cur].classList.add('on');clearInterval(tm);if(document.body.classList.contains('editing'))return;if(document.getElementById('hero').classList.contains('intro'))return;tm=setInterval(()=>go(cur+1),6500);window._zTm=tm}
+document.getElementById('prev').onclick=()=>{endIntro();go(cur-1)};document.getElementById('next').onclick=()=>{endIntro();go(cur+1)};go(0);
+// açılış animasyonu: hasarlı araba -> akan altın -> gold araba
+let introDone=false,introRun=true;
+function endIntro(){if(introDone)return;introDone=true;introRun=false;const h=document.getElementById('hero');h.classList.remove('intro');const c=document.getElementById('heroCv');if(c){c.style.opacity=0;setTimeout(()=>c.remove(),700)}go(cur)}
+(function(){const cv=document.getElementById('heroCv');const gl=cv&&cv.getContext('webgl',{antialias:false});
+ if(!gl||matchMedia('(prefers-reduced-motion: reduce)').matches){endIntro();return}
+ const ld=s=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=s});
+ const VS='attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;v.y=1.-v.y;gl_Position=vec4(p,0,1);}';
+ const FS=`precision highp float;varying vec2 v;uniform sampler2D A,B,T;uniform float t,sh;uniform vec4 cv;
+ float L(vec3 c){return dot(c,vec3(.299,.587,.114));}
+ void main(){vec2 u=(v-cv.xy)/cv.zw;float f=.07;float tm=texture2D(T,u).r;float m=smoothstep(t,t-f,tm);
+ float d=(tm-(t-f*.5))/.045;float e=exp(-d*d);
+ vec2 g=vec2(texture2D(T,u+vec2(.004,0)).r-texture2D(T,u-vec2(.004,0)).r,texture2D(T,u+vec2(0,.004)).r-texture2D(T,u-vec2(0,.004)).r);
+ vec3 a=texture2D(A,u).rgb,b=texture2D(B,u+g*e*.06).rgb;vec3 c=mix(a,b,m);
+ float body=smoothstep(.02,.25,L(b)+L(a));c+=vec3(1.,.74,.3)*e*(.04+.62*body);c+=vec3(1.,.93,.75)*pow(e,10.)*.55*body;
+ float s=exp(-pow((u.x+u.y*.45-sh)/.07,2.));c+=vec3(1.,.93,.78)*s*.42*smoothstep(.06,.45,L(c))*step(.001,sh);
+ gl_FragColor=vec4(c,1.);}`;
+ const S=(t,src)=>{const x=gl.createShader(t);gl.shaderSource(x,src);gl.compileShader(x);return x};
+ const pr=gl.createProgram();gl.attachShader(pr,S(gl.VERTEX_SHADER,VS));gl.attachShader(pr,S(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);
+ if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){endIntro();return}gl.useProgram(pr);
+ const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const lo=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lo);gl.vertexAttribPointer(lo,2,gl.FLOAT,false,0,0);
+ const U=n=>gl.getUniformLocation(pr,n);
+ function tx(img,k){const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+k);gl.bindTexture(gl.TEXTURE_2D,t);[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(w=>gl.texParameteri(gl.TEXTURE_2D,w,gl.CLAMP_TO_EDGE));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);gl.uniform1i(U('ABT'[k]),k)}
+ function size(img){const dpr=Math.min(devicePixelRatio||1,2),r=cv.getBoundingClientRect();cv.width=r.width*dpr;cv.height=r.height*dpr;gl.viewport(0,0,cv.width,cv.height);const s=Math.max(r.width/img.width,r.height/img.height),w=img.width*s/r.width,h=img.height*s/r.height;gl.uniform4f(U('cv'),(1-w)/2,(1-h)/2,w,h)}
+ const dr=(t,s)=>{gl.uniform1f(U('t'),t);gl.uniform1f(U('sh'),s);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
+ const fail=setTimeout(endIntro,6000); // görseller geç yüklenirse beklemeden geç
+ Promise.all([ld('assets/hero-hasarli.jpg'),ld('assets/hero-gold.jpg'),ld('assets/hero-akis.png')]).then(([a,b,t])=>{clearTimeout(fail);if(introDone)return;
+  tx(a,0);tx(b,1);tx(t,2);size(a);addEventListener('resize',()=>{if(!introDone)size(a)});
+  const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,T0=performance.now(),PRE=500,DUR=4200,SH=1500;
+  (function f(now){if(!introRun)return;const k=now-T0;
+   if(k<PRE)dr(0,0);else if(k<PRE+DUR)dr(ease((k-PRE)/DUR)*1.12,0);
+   else if(k<PRE+DUR+SH){dr(1.12,-.2+(k-PRE-DUR)/SH*1.9);document.getElementById('hero').classList.remove('intro')}
+   else{dr(1.12,0);endIntro();return}
+   requestAnimationFrame(f)})(T0)}).catch(endIntro)})();
+// reveal + sayaç
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);const b=e.target.querySelector('b[data-n]');if(b)count(b)}),{threshold:.15});
+document.querySelectorAll('.rv-up').forEach(el=>io.observe(el));
+function count(b){const n=parseFloat(b.dataset.n),d=+(b.dataset.d||0),p=b.dataset.p||'';const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1600),v=n*(1-Math.pow(1-k,3));b.textContent=p+(d?v.toFixed(d).replace('.',','):Math.round(v).toLocaleString('tr-TR'));if(k<1)requestAnimationFrame(f)})(t0)}
+// sigorta şeridi
+const ins=[['Sompo','sompo.svg'],['HDI','hdi.svg'],['Allianz','allianz.svg'],['AXA','axa.svg'],['Anadolu Sigorta','anadolu.svg'],['Türkiye Sigorta','turkiyesigorta.svg'],['Eureko Sigorta','eureko.png'],['Ray Sigorta','ray.svg'],['Neova Sigorta','neova.png'],['Quick Sigorta','quick.png'],['Magdeburger','magdeburger.png'],['Fiba Sigorta','fiba.png'],['Ethica Sigorta','ethica.svg'],['Türkiye Katılım Sigorta','tkatilim.png'],['Emaa Sigorta','emaa.png']];
+document.getElementById('marq').innerHTML=[...ins,...ins].map(([n,l])=>l?`<span class="mc"><img src="assets/logo/${l}" alt="${n}"></span>`:`<span class="mc tx">${n}</span>`).join('');
+// önce sonra
+const cmp=document.getElementById('cmp'),af=document.getElementById('af'),ln=document.getElementById('ln'),kn=document.getElementById('kn');let drag=false;
+function setp(x){const r=cmp.getBoundingClientRect(),p=Math.max(0,Math.min(100,(x-r.left)/r.width*100));af.style.clipPath=`inset(0 0 0 ${p}%)`;ln.style.left=kn.style.left=p+'%'}
+cmp.addEventListener('pointerdown',e=>{drag=true;cmp.setPointerCapture(e.pointerId);setp(e.clientX)});cmp.addEventListener('pointermove',e=>drag&&setp(e.clientX));cmp.addEventListener('pointerup',()=>drag=false);
+// sss
+document.querySelectorAll('.qa').forEach(q=>{const a=q.querySelector('.a');if(q.classList.contains('open'))a.style.maxHeight=a.scrollHeight+'px';q.querySelector('button').onclick=()=>{const o=q.classList.toggle('open');a.style.maxHeight=o?a.scrollHeight+'px':0}});
+// paralaks + yukarı
+const par=document.getElementById('par'),tt=document.getElementById('totop');
+addEventListener('scroll',()=>{const r=par.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){par.style.transform=`translateY(${(r.top-innerHeight/2)*-.12}px) scale(1.12)`}tt.classList.toggle('on',scrollY>700)},{passive:true});
+tt.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+// mobil menü
+const mn=document.getElementById('mnav');document.getElementById('burger').onclick=()=>mn.classList.add('open');document.getElementById('mclose').onclick=()=>mn.classList.remove('open');mn.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mn.classList.remove('open')));
+</script>
+<div class="tsw" id="tsw" style="display:none"><button data-t="tA" class="on">Açık + Lacivert</button><button data-t="tB">Tamamen açık</button><button data-t="">Eski (siyah)</button></div>
+<script>
+(function(){const logos=()=>document.querySelectorAll('img[src*="zarraf-logo-yatay"]');
+function set(t){document.body.classList.remove('tA','tB');if(t)document.body.classList.add(t);
+document.querySelectorAll('#tsw button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+logos().forEach(i=>{const inFoot=!!i.closest('footer'),inHdr=!!i.closest('header,.mnav');const dark=(t==='tB')||(t==='tA'&&!inFoot&&!inHdr);i.src=dark?'assets/zarraf-logo-yatay-koyu.svg':'assets/zarraf-logo-yatay.svg'});
+}
+let t='tB';
+document.querySelectorAll('#tsw button').forEach(b=>b.onclick=()=>set(b.dataset.t));set(t);})();
+</script>
+</body>
+</html>
